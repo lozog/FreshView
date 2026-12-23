@@ -46,19 +46,6 @@ class Album {
     }
 
     /**
-     * Reports whether this album has the same content as the given album.
-     *
-     * @param {Album} that - Album to be compared for equality.
-     *
-     * @returns {boolean} - True iff the albums contain the same video IDs.
-     */
-    equals(that) {
-        const this_ids = new Set(this.getIDs());
-        const that_ids = new Set(that.getIDs());
-        return this_ids.size === that_ids.size && this_ids.every(id => that_ids.has(id));
-    }
-
-    /**
      * Merges this album with the given album, refreshing videos as needed.
      *
      * @param {Album} that - Album to be merged into this album.
