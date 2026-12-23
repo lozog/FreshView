@@ -10,4 +10,4 @@ ZIP_NAME="freshview-$1.zip"
 OUTPUT_DIR="dist"
 
 mkdir -p "$OUTPUT_DIR"
-zip -r "$OUTPUT_DIR/$ZIP_NAME" assets/* css/* html/* img/* js/* manifest.json
+zip -r "$OUTPUT_DIR/$ZIP_NAME" assets/* css/* html/* img/* js/* manifest.json LICENSE
