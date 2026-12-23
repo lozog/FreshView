@@ -1,0 +1,4 @@
+/* Hides watched videos on YouTube pages. See Video.hide() in js/video.js. */
+[data-freshview-hidden] {
+    display: none !important;
+}

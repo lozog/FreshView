@@ -50,6 +50,31 @@ class Extractor {
     }
 }
 
+// YouTube renders most videos as "lockup" cards, regardless of the page. The class
+// names of these cards change often, so cards are identified by their tag name and
+// the container they appear in determines which type filter applies to them.
+const LOCKUP = "yt-lockup-view-model";
+const PLAYLIST_PAGE = "ytd-browse[page-subtype=playlist]";
+const PLAYLIST_PANEL = "ytd-playlist-panel-renderer";
+const WATCH_PAGE = "ytd-watch-flexy";
+const SEARCH_PAGE = "ytd-search";
+
+/**
+ * Extracts all the lockup videos in the given HTML element that are not subject
+ * to a type filter (i.e., playlists, recommendations, and searches).
+ *
+ * @param {Element} element - HTML element to extract lockup videos from.
+ *
+ * @return {Element[]} - List of HTML lockup video elements.
+ */
+function extractLockupVideos(element) {
+    const filtered = [PLAYLIST_PAGE, PLAYLIST_PANEL, WATCH_PAGE, SEARCH_PAGE];
+    return extract(
+        element,
+        `${LOCKUP}:not(${filtered.map(container => `${container} *`).join(", ")})`
+    );
+}
+
 /**
  * Extracts all the explore videos in the given HTML element.
  *
@@ -61,9 +86,7 @@ class Extractor {
     return extract(
         element,
         // Videos on the Explore page
-        "ytd-video-renderer.style-scope.ytd-expanded-shelf-contents-renderer",
-        // NEW: Updated structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup"
+        "ytd-video-renderer.style-scope.ytd-expanded-shelf-contents-renderer"
     );
 }
 
@@ -79,8 +102,6 @@ function extractGridVideos(element) {
         element,
         // Videos in the HOME tab of a channel
         "ytd-grid-video-renderer.style-scope.yt-horizontal-list-renderer",
-        // NEW: Updated structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup",
         // Videos on the Subscriptions page
         // actually i don't know if this one's used anymore but i'll leave it in just in case
         "ytd-grid-video-renderer.style-scope.ytd-grid-renderer"
@@ -98,9 +119,7 @@ function extractHistoryVideos(element) {
     return extract(
         element,
         // Videos on the History page
-        "ytd-video-renderer.style-scope.ytd-item-section-renderer[is-history]",
-        // NEW: Updated structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup"
+        "ytd-video-renderer.style-scope.ytd-item-section-renderer[is-history]"
     );
 }
 
@@ -116,8 +135,6 @@ function extractHomeVideos(element) {
         element,
         // OLD: Videos on the Home page or in the VIDEOS tab of a channel or on the Subscriptions page
         "ytd-rich-item-renderer.style-scope.ytd-rich-grid-renderer",
-        // NEW: Updated homepage structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup",
         // Videos on the Library/You page
         "ytd-rich-item-renderer.style-scope.ytd-rich-shelf-renderer"
     );
@@ -137,9 +154,9 @@ function extractPlaylistVideos(element) {
         "ytd-playlist-video-renderer.style-scope.ytd-playlist-video-list-renderer",
         // Videos in a playlist panel
         "ytd-playlist-panel-video-renderer.style-scope.ytd-playlist-panel-renderer",
-        // NEW: Updated structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup",
-        "yt-lockup-view-model.ytLockupViewModelWrapper"
+        // Lockup cards on a playlist page or in a playlist panel
+        `${PLAYLIST_PAGE} ${LOCKUP}`,
+        `${PLAYLIST_PANEL} ${LOCKUP}`
     );
 }
 
@@ -154,10 +171,8 @@ function extractPlaylistVideos(element) {
 function extractRecommendedVideos(element) {
     return extract(
         element,
-        // Videos in the recommendation sidebar
-        "yt-lockup-view-model.ytd-item-section-renderer.lockup",
-        // NEW: Updated structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup"
+        // Lockup cards on a watch page, except for those in a playlist panel
+        `${WATCH_PAGE} ${LOCKUP}:not(${PLAYLIST_PANEL} *)`
     );
 }
 
@@ -175,8 +190,8 @@ function extractSearchVideos(element) {
         "ytd-video-renderer.style-scope.ytd-vertical-list-renderer",
         // Videos in a search result that are NOT under a heading
         "ytd-video-renderer.style-scope.ytd-item-section-renderer:not([is-history])",
-        // NEW: Updated structure uses yt-lockup-view-model inside ytd-rich-item-renderer
-        "yt-lockup-view-model.ytd-rich-item-renderer.lockup"
+        // Lockup cards in a search result
+        `${SEARCH_PAGE} ${LOCKUP}`
     );
 }
 
