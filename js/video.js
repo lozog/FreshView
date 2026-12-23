@@ -6,6 +6,8 @@ class Video {
     // Constructs a new Video from the given HTML element.
     constructor(element) {
         this.element = element;
+        // Videos in a grid are wrapped in a cell which must also be hidden to avoid leaving a gap.
+        this.container = element.closest("ytd-rich-item-renderer") || element;
         this.id = undefined;
         this.title = undefined;
         this.viewed = undefined;
@@ -164,11 +166,11 @@ class Video {
 
     // Hides this Video. See css/injection.css for the associated style rule.
     hide() {
-        this.element.setAttribute("data-freshview-hidden", "");
+        this.container.setAttribute("data-freshview-hidden", "");
     }
 
     // Shows this Video.
     show() {
-        this.element.removeAttribute("data-freshview-hidden");
+        this.container.removeAttribute("data-freshview-hidden");
     }
 }
