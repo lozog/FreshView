@@ -71,6 +71,7 @@ class Manager {
         extractor.insert(extractGridVideos);
         extractor.insert(extractHistoryVideos);
         extractor.insert(extractHomeVideos);
+        extractor.insert(extractLockupVideos);
 
         const filters = {
             [HIDE_PLAYLISTS_CHECKBOX_STORAGE_KEY]: extractPlaylistVideos,
