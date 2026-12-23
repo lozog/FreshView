@@ -9,6 +9,7 @@
     "background": {
         "scripts": [
             "js/constants.js",
+            "js/logger.js",
             "js/storage.js",
             "js/background.js"
         ],
