@@ -42,7 +42,6 @@ class Album {
             Logger.warning("Album.update(): could not update video", video, "because it does not have an ID.");
             return;
         }
-        video.display = this.videos.get(id).display;
         this.videos.set(id, video);
     }
 
