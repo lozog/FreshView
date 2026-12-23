@@ -10,7 +10,7 @@ body {
 
 body * {
     cursor: default;
-    font-family: 'Roboto', sans-serif;
+    font-family: system-ui, sans-serif;
     transition-duration: var(--transition-duration-colour);
 }
 
@@ -67,14 +67,29 @@ div.action input {
     display: none;
 }
 
-div.action .material-icons {
+.icon {
+    display: inline-block;
+}
+
+.icon svg {
+    display: block;
+    fill: currentColor;
+    height: 1em;
+    width: 1em;
+}
+
+.icon svg, .icon path {
+    cursor: pointer;
+}
+
+div.action .icon {
     color: var(--font-colour-icons);
     font-size: 1.80rem;
     line-height: 20px;
     text-decoration: none;
 }
 
-div.action .material-icons:hover, .control-bookmark .material-icons:hover {
+div.action .icon:hover, .control-bookmark .icon:hover {
     color: var(--font-colour-icons-hover);
     cursor: pointer;
 }

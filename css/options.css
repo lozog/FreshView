@@ -8,7 +8,7 @@ body {
     color: var(--font-colour-primary);
     display: flex;
     flex-direction: column;
-    font-family: 'Roboto', sans-serif;
+    font-family: system-ui, sans-serif;
     height: 100%;
     margin: 0;
     transition-duration: var(--transition-duration-colour);
