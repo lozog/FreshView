@@ -19,15 +19,27 @@ class Path {
     }
 
     /**
+     * Reports whether a URL belongs to a YouTube page.
+     *
+     * @param {string} url - The URL to be checked.
+     *
+     * @returns {boolean} - Whether the content script runs on the given URL.
+     */
+    static isYouTube(url) {
+        return /^https?:\/\/([^/?#]+\.)?youtube\.com\//.test(url);
+    }
+
+    /**
      * Invokes the given callback with the path and query components of the
-     * current YouTube page.
+     * current YouTube page, or null if the current tab is not a YouTube page.
      *
      * @param {*} callback - Function to be called with the page.
      */
     static get(callback) {
         const wrapper = (tabs) => {
             if (tabs.length > 0) {
-                const page = Path.parse(tabs[0].url);
+                const url = tabs[0].url;
+                const page = Path.isYouTube(url) ? Path.parse(url) : null;
                 callback(page);
             } else {
                 Logger.info("Failed to retrieve the URL of the current YouTube page.");

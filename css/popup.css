@@ -279,6 +279,11 @@ div.control-bookmark input:checked + label:hover {
     color: var(--accent-colour-hover);
 }
 
+/* Hide the bookmark (and its tooltip) when the current tab is not on YouTube. */
+div.control-bookmark input:disabled ~ * {
+    visibility: hidden;
+}
+
 /* Section 6: Tooltip Styles -------------------------------------------------*/
 
 span.tooltip {

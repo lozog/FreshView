@@ -200,12 +200,19 @@ class HideVideosCheckbox extends Widget {
             } else if (tabs.length == 0) {
                 Logger.error("Failed to retrieve the current YouTube page tab.");
                 return;
+            } else if (!Path.isYouTube(tabs[0].url)) {
+                // Page filters and bookmarks only apply to YouTube pages.
+                this.element.checked = universal;
+                this.element.disabled = false;
+                return;
             }
 
             const inner_callback = (ignored) => {
+                // The content script may be missing (e.g., if the tab was opened
+                // before the extension was installed), in which case the page
+                // is treated as if it were not ignored.
                 if (chrome.runtime.lastError) {
                     Logger.error(`HideVideosCheckbox.onLoad(): inner callback error: ${chrome.runtime.lastError.message}.`);
-                    return;
                 }
 
                 const page = Path.parse(tabs[0].url);
@@ -274,7 +281,9 @@ class HideVideosBookmark extends Widget {
         const bookmarks = values[HIDE_VIDEOS_BOOKMARKS_STORAGE_KEY];
 
         const callback = (page) => {
-            this.element.checked = bookmarks.hasOwnProperty(page);
+            // Only YouTube pages can be bookmarked.
+            this.element.disabled = page === null;
+            this.element.checked = page !== null && bookmarks.hasOwnProperty(page);
         }
 
         Path.get(callback);

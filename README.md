@@ -2,7 +2,7 @@
   <img src="img/icon24.png"/> FreshView for YouTube™
 </h1>
 
-FreshView for YouTube™ is a Chrome and Firefox extension that hides watched YouTube™ videos. Forked from https://github.com/Mandrenkov/FreshView
+FreshView for YouTube™ is a Firefox extension that hides watched YouTube™ videos. Forked from https://github.com/Mandrenkov/FreshView
 
 ## Features
 
@@ -12,8 +12,7 @@ FreshView for YouTube™ is a Chrome and Firefox extension that hides watched Yo
 
 ## Installation
 
-[Install for Firefox](https://addons.mozilla.org/firefox/addon/re-freshview-for-youtube/)  
-Install for Chrome: Follow manual instructions below
+[Install for Firefox](https://addons.mozilla.org/firefox/addon/re-freshview-for-youtube/)
 
 <!-- The easiest way to install this extension is to follow the instructions on the
 [Chrome Web Store](https://chrome.google.com/webstore/detail/freshview-for-youtube/eckknmnfoohbeklmjlidmfdlakndcfkm) or [Add-ons for Firefox](https://addons.mozilla.org/en-US/firefox/addon/freshview-for-youtube/) pages. This is the preferred way to add the latest,
@@ -24,13 +23,6 @@ stable version of the extension to your browser.
 
 To install the extension manually, simply clone this GitHub repository and then
 refer to the instructions below.
-
-#### Chrome
-
-1. Navigate to `chrome://extensions` via the URL bar.
-2. Ensure the **Developer mode** toggle is activated.
-3. Click on **Load unpacked**.
-4. Select the directory containing the cloned repository.
 
 #### Firefox
 
